@@ -1,0 +1,66 @@
+{
+    "sourceFile": "app/Http/Controllers/OrderController.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 12,
+            "patches": [
+                {
+                    "date": 1766842470599,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766842478205,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,8 +5,29 @@\n use Illuminate\\Http\\Request;\n \n class OrderController extends Controller\n {\n+namespace App\\Http\\Controllers;\n \n+use App\\Models\\Order;\n+use Illuminate\\Http\\Request;\n \n+class OrderController extends Controller\n+{\n+    public function update(Request $request, Order $order)\n+    {\n+        // لارافل سيبحث تلقائياً عن OrderPolicy@update\n+        // والبوليسي ستسأل الـ Service\n+        // والـ Service ستبحث في الداتابيز\n+        $this->authorize('update', $order);\n \n+        // إذا وصل الكود هنا، يعني أن الصلاحية تمت بنجاح\n+        $order->update($request->all());\n+\n+        return response()->json([\n+            'message' => 'تم تحديث الطلب بنجاح بناءً على القواعد الديناميكية'\n+        ]);\n+    }\n }\n+\n+\n+}\n"
+                },
+                {
+                    "date": 1766842502604,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,8 @@\n use Illuminate\\Http\\Request;\n \n class OrderController extends Controller\n {\n-namespace App\\Http\\Controllers;\n \n use App\\Models\\Order;\n use Illuminate\\Http\\Request;\n \n"
+                },
+                {
+                    "date": 1766842507815,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,9 +6,8 @@\n \n class OrderController extends Controller\n {\n \n-use App\\Models\\Order;\n use Illuminate\\Http\\Request;\n \n class OrderController extends Controller\n {\n"
+                },
+                {
+                    "date": 1766842515799,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,14 +1,14 @@\n <?php\n \n namespace App\\Http\\Controllers;\n+use App\\Models\\Order;\n \n use Illuminate\\Http\\Request;\n \n class OrderController extends Controller\n {\n \n-use Illuminate\\Http\\Request;\n \n class OrderController extends Controller\n {\n     public function update(Request $request, Order $order)\n"
+                },
+                {
+                    "date": 1766842531556,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,9 +8,8 @@\n class OrderController extends Controller\n {\n \n \n-class OrderController extends Controller\n {\n     public function update(Request $request, Order $order)\n     {\n         // لارافل سيبحث تلقائياً عن OrderPolicy@update\n"
+                },
+                {
+                    "date": 1766842536811,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,9 +8,9 @@\n class OrderController extends Controller\n {\n \n \n-{\n+\n     public function update(Request $request, Order $order)\n     {\n         // لارافل سيبحث تلقائياً عن OrderPolicy@update\n         // والبوليسي ستسأل الـ Service\n@@ -26,5 +26,5 @@\n     }\n }\n \n \n-}\n+\n"
+                },
+                {
+                    "date": 1766842545843,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,8 @@\n         // والبوليسي ستسأل الـ Service\n         // والـ Service ستبحث في الداتابيز\n         $this->authorize('update', $order);\n \n-        // إذا وصل الكود هنا، يعني أن الصلاحية تمت بنجاح\n         $order->update($request->all());\n \n         return response()->json([\n             'message' => 'تم تحديث الطلب بنجاح بناءً على القواعد الديناميكية'\n"
+                },
+                {
+                    "date": 1766842557412,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,15 +7,11 @@\n \n class OrderController extends Controller\n {\n \n-\n-\n     public function update(Request $request, Order $order)\n     {\n-        // لارافل سيبحث تلقائياً عن OrderPolicy@update\n-        // والبوليسي ستسأل الـ Service\n-        // والـ Service ستبحث في الداتابيز\n+        \n         $this->authorize('update', $order);\n \n         $order->update($request->all());\n \n"
+                },
+                {
+                    "date": 1766849253011,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,10 +15,10 @@\n \n         $order->update($request->all());\n \n         return response()->json([\n-            'message' => 'تم تحديث الطلب بنجاح بناءً على القواعد الديناميكية'\n-        ]);\n+'message' => 'تم التحديث بنجاح!',\n+        'data' => $order        ]);\n     }\n }\n \n \n"
+                },
+                {
+                    "date": 1766849267336,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,8 +15,9 @@\n \n         $order->update($request->all());\n \n         return response()->json([\n+            \n 'message' => 'تم التحديث بنجاح!',\n         'data' => $order        ]);\n     }\n }\n"
+                },
+                {
+                    "date": 1766849277721,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,10 +15,10 @@\n \n         $order->update($request->all());\n \n         return response()->json([\n-            \n-'message' => 'تم التحديث بنجاح!',\n+\n+        'message' => 'تم التحديث بنجاح!',\n         'data' => $order        ]);\n     }\n }\n \n"
+                },
+                {
+                    "date": 1766849282882,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,9 +15,9 @@\n \n         $order->update($request->all());\n \n         return response()->json([\n-            \n+            'status'=> 'success',\n         'message' => 'تم التحديث بنجاح!',\n         'data' => $order        ]);\n     }\n }\n"
+                }
+            ],
+            "date": 1766842470599,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace App\\Http\\Controllers;\n\nuse Illuminate\\Http\\Request;\n\nclass OrderController extends Controller\n{\n\n\n\n}\n"
+        }
+    ]
+}

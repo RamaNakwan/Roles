@@ -1,0 +1,30 @@
+{
+    "sourceFile": "database/migrations/2025_12_27_141910_create_orders_table.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1766845158878,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766845172726,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,11 @@\n     public function up(): void\n     {\n         Schema::create('orders', function (Blueprint $table) {\n             $table->id();\n-            \n+            $table->foreignId('user_id')->constrained(); // لربط الطلب بالمستخدم\n+        $table->string('status'); // pending, approved, rejected\n+        $table->text('description')->nullable();\n             $table->timestamps();\n         });\n     }\n \n"
+                },
+                {
+                    "date": 1766845180332,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,9 @@\n     public function up(): void\n     {\n         Schema::create('orders', function (Blueprint $table) {\n             $table->id();\n-            $table->foreignId('user_id')->constrained(); // لربط الطلب بالمستخدم\n+            $table->foreignId('user_id')->constrained();م\n         $table->string('status'); // pending, approved, rejected\n         $table->text('description')->nullable();\n             $table->timestamps();\n         });\n"
+                },
+                {
+                    "date": 1766845186020,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,10 +12,10 @@\n     public function up(): void\n     {\n         Schema::create('orders', function (Blueprint $table) {\n             $table->id();\n-            $table->foreignId('user_id')->constrained();م\n-        $table->string('status'); // pending, approved, rejected\n+            $table->foreignId('user_id')->constrained();\n+        $table->string('status'); \n         $table->text('description')->nullable();\n             $table->timestamps();\n         });\n     }\n"
+                }
+            ],
+            "date": 1766845158878,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * Run the migrations.\n     */\n    public function up(): void\n    {\n        Schema::create('orders', function (Blueprint $table) {\n            $table->id();\n            \n            $table->timestamps();\n        });\n    }\n\n    /**\n     * Reverse the migrations.\n     */\n    public function down(): void\n    {\n        Schema::dropIfExists('orders');\n    }\n};\n"
+        }
+    ]
+}

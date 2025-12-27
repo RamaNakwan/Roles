@@ -1,0 +1,102 @@
+{
+    "sourceFile": "app/Services/AccessRuleService.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 21,
+            "patches": [
+                {
+                    "date": 1766762579566,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766762600048,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,5 @@\n+\r\n namespace App\\Services;\r\n \r\n use App\\Models\\AccessRule;\r\n \r\n"
+                },
+                {
+                    "date": 1766762606632,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,5 +1,5 @@\n-\r\n+<?php\r\n namespace App\\Services;\r\n \r\n use App\\Models\\AccessRule;\r\n \r\n"
+                },
+                {
+                    "date": 1766762640373,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,14 +4,9 @@\n use App\\Models\\AccessRule;\r\n \r\n class AccessRuleService\r\n {\r\n-    /**\r\n-     * الوظيفة الأساسية: التحقق من الصلاحية\r\n-     * $user: المستخدم الحالي\r\n-     * $action: العملية (مثل update)\r\n-     * $model: البيانات المراد تنفيذ العملية عليها (مثلاً طلب رقم 5)\r\n-     */\r\n+   \r\n     public function can($user, $action, $model): bool\r\n     {\r\n         // 1. استخراج اسم الكيان (مثلاً تحويل App\\Models\\Order إلى Order)\r\n         $entityName = class_basename($model);\r\n"
+                },
+                {
+                    "date": 1766762647084,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,12 +7,10 @@\n {\r\n    \r\n     public function can($user, $action, $model): bool\r\n     {\r\n-        // 1. استخراج اسم الكيان (مثلاً تحويل App\\Models\\Order إلى Order)\r\n         $entityName = class_basename($model);\r\n \r\n-        // 2. البحث عن القواعد المسجلة في الداتابيز لهذا الكيان وهذه العملية\r\n         $rules = AccessRule::where('entity', $entityName)\r\n                            ->where('action', $action)\r\n                            ->get();\r\n \r\n"
+                },
+                {
+                    "date": 1766762652301,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,14 +13,12 @@\n         $rules = AccessRule::where('entity', $entityName)\r\n                            ->where('action', $action)\r\n                            ->get();\r\n \r\n-        // إذا لم نجد أي قاعدة، نعتبر العملية ممنوعة افتراضياً (Security First)\r\n         if ($rules->isEmpty()) {\r\n             return false;\r\n         }\r\n \r\n-        // 3. فحص كل قاعدة موجودة\r\n         foreach ($rules as $rule) {\r\n             if ($this->evaluate($user, $model, $rule->conditions)) {\r\n                 return true; // إذا نجحت قاعدة واحدة على الأقل، نسمح بالدخول\r\n             }\r\n"
+                },
+                {
+                    "date": 1766762659333,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,9 +19,9 @@\n         }\r\n \r\n         foreach ($rules as $rule) {\r\n             if ($this->evaluate($user, $model, $rule->conditions)) {\r\n-                return true; // إذا نجحت قاعدة واحدة على الأقل، نسمح بالدخول\r\n+                return true;ل\r\n             }\r\n         }\r\n \r\n         return false;\r\n"
+                },
+                {
+                    "date": 1766762666008,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,18 +19,16 @@\n         }\r\n \r\n         foreach ($rules as $rule) {\r\n             if ($this->evaluate($user, $model, $rule->conditions)) {\r\n-                return true;ل\r\n+                return true;\r\n             }\r\n         }\r\n \r\n         return false;\r\n     }\r\n \r\n-    /**\r\n-     * وظيفة التقييم: تقارن الشروط المخزنة بالبيانات الحقيقية\r\n-     */\r\n+   \r\n     private function evaluate($user, $model, array $conditions): bool\r\n     {\r\n         foreach ($conditions as $attribute => $value) {\r\n             \r\n"
+                },
+                {
+                    "date": 1766762671886,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -31,18 +31,15 @@\n     private function evaluate($user, $model, array $conditions): bool\r\n     {\r\n         foreach ($conditions as $attribute => $value) {\r\n             \r\n-            // حالة خاصة: إذا كان الشرط يتطلب أن يكون المستخدم هو صاحب البيانات\r\n             if ($attribute === 'is_owner' && $value === true) {\r\n                 if ($model->user_id !== $user->id) {\r\n                     return false;\r\n                 }\r\n                 continue;\r\n             }\r\n-\r\n-            // فحص الخصائص العادية (مثل status)\r\n-            // نتحقق إذا كانت الخاصية موجودة في المودل وقيمتها تطابق المطلوب\r\n+ إذا كانت الخاصية موجودة في المودل وقيمتها تطابق المطلوب\r\n             if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n                 return false;\r\n             }\r\n         }\r\n"
+                },
+                {
+                    "date": 1766845538177,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,10 +37,10 @@\n                     return false;\r\n                 }\r\n                 continue;\r\n             }\r\n- إذا كانت الخاصية موجودة في المودل وقيمتها تطابق المطلوب\r\n             if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n+                \r\n                 return false;\r\n             }\r\n         }\r\n \r\n"
+                },
+                {
+                    "date": 1766845659621,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -38,10 +38,9 @@\n                 }\r\n                 continue;\r\n             }\r\n             if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n-                \r\n-                return false;\r\n+                // سطر لاكتشاف القيمة التي تسببت في الرفض\r\n             }\r\n         }\r\n \r\n         return true;\r\n"
+                },
+                {
+                    "date": 1766845665235,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,10 +37,13 @@\n                     return false;\r\n                 }\r\n                 continue;\r\n             }\r\n+                return false;\r\n+\r\n             if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n-                // سطر لاكتشاف القيمة التي تسببت في الرفض\r\n+                \r\n+                return false;\r\n             }\r\n         }\r\n \r\n         return true;\r\n"
+                },
+                {
+                    "date": 1766845670873,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,9 +37,9 @@\n                     return false;\r\n                 }\r\n                 continue;\r\n             }\r\n-                return false;\r\n+            dump(\"Comparing: \" . $model->{$attribute} . \" with \" . $value);\r\n \r\n             if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n                 \r\n                 return false;\r\n"
+                },
+                {
+                    "date": 1766845761220,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -31,9 +31,9 @@\n     private function evaluate($user, $model, array $conditions): bool\r\n     {\r\n         foreach ($conditions as $attribute => $value) {\r\n             \r\n-            if ($attribute === 'is_owner' && $value === true) {\r\n+            if ($attribute === 'is_owner' && $value === pen) {\r\n                 if ($model->user_id !== $user->id) {\r\n                     return false;\r\n                 }\r\n                 continue;\r\n"
+                },
+                {
+                    "date": 1766845790274,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -31,9 +31,9 @@\n     private function evaluate($user, $model, array $conditions): bool\r\n     {\r\n         foreach ($conditions as $attribute => $value) {\r\n             \r\n-            if ($attribute === 'is_owner' && $value === pen) {\r\n+            if ($attribute === 'is_owner' && $value === true) {\r\n                 if ($model->user_id !== $user->id) {\r\n                     return false;\r\n                 }\r\n                 continue;\r\n"
+                },
+                {
+                    "date": 1766845886482,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,8 +18,10 @@\n             return false;\r\n         }\r\n \r\n         foreach ($rules as $rule) {\r\n+            // سيظهر لك في Insomnia القيم التي يقارنها النظام حالياً\r\n+dump(\"Checking attribute: $attribute | Model value: \" . $model->{$attribute} . \" | Expected: $value\");\r\n             if ($this->evaluate($user, $model, $rule->conditions)) {\r\n                 return true;\r\n             }\r\n         }\r\n"
+                },
+                {
+                    "date": 1766845965103,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -24,9 +24,10 @@\n             if ($this->evaluate($user, $model, $rule->conditions)) {\r\n                 return true;\r\n             }\r\n         }\r\n-\r\n+// سطر لاكتشاف القيمة التي تسببت في الرفض\r\n+dump(\"Comparing: \" . $model->{$attribute} . \" with \" . $value);\r\n         return false;\r\n     }\r\n \r\n    \r\n"
+                },
+                {
+                    "date": 1766846064383,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,16 +18,14 @@\n             return false;\r\n         }\r\n \r\n         foreach ($rules as $rule) {\r\n-            // سيظهر لك في Insomnia القيم التي يقارنها النظام حالياً\r\n-dump(\"Checking attribute: $attribute | Model value: \" . $model->{$attribute} . \" | Expected: $value\");\r\n+            \r\n             if ($this->evaluate($user, $model, $rule->conditions)) {\r\n                 return true;\r\n             }\r\n         }\r\n-// سطر لاكتشاف القيمة التي تسببت في الرفض\r\n-dump(\"Comparing: \" . $model->{$attribute} . \" with \" . $value);\r\n+\r\n         return false;\r\n     }\r\n \r\n    \r\n"
+                },
+                {
+                    "date": 1766846849918,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -38,9 +38,8 @@\n                     return false;\r\n                 }\r\n                 continue;\r\n             }\r\n-            dump(\"Comparing: \" . $model->{$attribute} . \" with \" . $value);\r\n \r\n             if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n                 \r\n                 return false;\r\n"
+                },
+                {
+                    "date": 1766847701138,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -28,24 +28,24 @@\n         return false;\r\n     }\r\n \r\n    \r\n-    private function evaluate($user, $model, array $conditions): bool\r\n-    {\r\n-        foreach ($conditions as $attribute => $value) {\r\n+    // private function evaluate($user, $model, array $conditions): bool\r\n+    // {\r\n+    //     foreach ($conditions as $attribute => $value) {\r\n             \r\n-            if ($attribute === 'is_owner' && $value === true) {\r\n-                if ($model->user_id !== $user->id) {\r\n-                    return false;\r\n-                }\r\n-                continue;\r\n-            }\r\n+    //         if ($attribute === 'is_owner' && $value === true) {\r\n+    //             if ($model->user_id !== $user->id) {\r\n+    //                 return false;\r\n+    //             }\r\n+    //             continue;\r\n+    //         }\r\n \r\n-            if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n+    //         if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n                 \r\n-                return false;\r\n-            }\r\n-        }\r\n+    //             return false;\r\n+    //         }\r\n+    //     }\r\n \r\n-        return true;\r\n-    }\r\n+    //     return true;\r\n+    // }\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766847706915,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -47,6 +47,26 @@\n     //     }\r\n \r\n     //     return true;\r\n     // }\r\n-    \r\n+    private function evaluate($user, $model, array $conditions): bool\r\n+{\r\n+    foreach ($conditions as $attribute => $value) {\r\n+        \r\n+        // تعديل شرط الملكية ليتناسب مع وضع \"عدم تسجيل الدخول\"\r\n+        if ($attribute === 'is_owner' && $value === true) {\r\n+            // إذا لم يكن هناك مستخدم مسجل، نرفض الصلاحية تلقائياً لهذا الشرط\r\n+            if (!$user || $model->user_id !== $user->id) {\r\n+                return false;\r\n+            }\r\n+            continue;\r\n+        }\r\n+\r\n+        // فحص باقي الشروط مثل الحالة (status)\r\n+        if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n+            return false;\r\n+        }\r\n+    }\r\n+\r\n+    return true;\r\n+}\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766848802559,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -48,25 +48,25 @@\n \r\n     //     return true;\r\n     // }\r\n //    \r\n-// private function evaluate($user, $model, array $conditions): bool\r\n-// {\r\n-//     foreach ($conditions as $attribute => $value) {\r\n+private function evaluate($user, $model, array $conditions): bool\r\n+{\r\n+    foreach ($conditions as $attribute => $value) {\r\n         \r\n-//         if ($attribute === 'is_owner' && $value === true) {\r\n-//             if (!$user || $model->user_id !== $user->id) {\r\n-//                 return false;\r\n-//             }\r\n-//             continue;\r\n-//         }\r\n+        if ($attribute === 'is_owner' && $value === true) {\r\n+            if (!$user || $model->user_id !== $user->id) {\r\n+                return false;\r\n+            }\r\n+            continue;\r\n+        }\r\n \r\n-//         if (($model->{$attribute} ?? null) !== $value) {\r\n-//             return false;\r\n-//         }\r\n-//     }\r\n+        if (($model->{$attribute} ?? null) !== $value) {\r\n+            return false;\r\n+        }\r\n+    }\r\n \r\n-//     return true;\r\n-// }\r\n+    return true;\r\n+}\r\n \r\n \r\n }\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1766762579565,
+            "name": "Commit-0",
+            "content": "namespace App\\Services;\r\n\r\nuse App\\Models\\AccessRule;\r\n\r\nclass AccessRuleService\r\n{\r\n    /**\r\n     * الوظيفة الأساسية: التحقق من الصلاحية\r\n     * $user: المستخدم الحالي\r\n     * $action: العملية (مثل update)\r\n     * $model: البيانات المراد تنفيذ العملية عليها (مثلاً طلب رقم 5)\r\n     */\r\n    public function can($user, $action, $model): bool\r\n    {\r\n        // 1. استخراج اسم الكيان (مثلاً تحويل App\\Models\\Order إلى Order)\r\n        $entityName = class_basename($model);\r\n\r\n        // 2. البحث عن القواعد المسجلة في الداتابيز لهذا الكيان وهذه العملية\r\n        $rules = AccessRule::where('entity', $entityName)\r\n                           ->where('action', $action)\r\n                           ->get();\r\n\r\n        // إذا لم نجد أي قاعدة، نعتبر العملية ممنوعة افتراضياً (Security First)\r\n        if ($rules->isEmpty()) {\r\n            return false;\r\n        }\r\n\r\n        // 3. فحص كل قاعدة موجودة\r\n        foreach ($rules as $rule) {\r\n            if ($this->evaluate($user, $model, $rule->conditions)) {\r\n                return true; // إذا نجحت قاعدة واحدة على الأقل، نسمح بالدخول\r\n            }\r\n        }\r\n\r\n        return false;\r\n    }\r\n\r\n    /**\r\n     * وظيفة التقييم: تقارن الشروط المخزنة بالبيانات الحقيقية\r\n     */\r\n    private function evaluate($user, $model, array $conditions): bool\r\n    {\r\n        foreach ($conditions as $attribute => $value) {\r\n            \r\n            // حالة خاصة: إذا كان الشرط يتطلب أن يكون المستخدم هو صاحب البيانات\r\n            if ($attribute === 'is_owner' && $value === true) {\r\n                if ($model->user_id !== $user->id) {\r\n                    return false;\r\n                }\r\n                continue;\r\n            }\r\n\r\n            // فحص الخصائص العادية (مثل status)\r\n            // نتحقق إذا كانت الخاصية موجودة في المودل وقيمتها تطابق المطلوب\r\n            if (!isset($model->{$attribute}) || $model->{$attribute} !== $value) {\r\n                return false;\r\n            }\r\n        }\r\n\r\n        return true;\r\n    }\r\n}"
+        }
+    ]
+}

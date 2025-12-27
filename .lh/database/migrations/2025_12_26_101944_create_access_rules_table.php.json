@@ -1,0 +1,30 @@
+{
+    "sourceFile": "database/migrations/2025_12_26_101944_create_access_rules_table.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1766744520412,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766744566539,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,16 @@\n     public function up(): void\n     {\n         Schema::create('access_rules', function (Blueprint $table) {\n             $table->id();\n-            \n+            $table->string('entity'); \n+        \n+        // 2. نوع العملية (مثلاً: update أو view أو delete)\n+        $table->string('action'); \n+        \n+        // 3. الشروط (تُخزن كـ JSON)\n+        // مثال: {\"status\": \"pending\", \"is_owner\": true}\n+        $table->json('conditions');\n             $table->timestamps();\n         });\n     }\n \n"
+                },
+                {
+                    "date": 1766744573240,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,14 +13,11 @@\n     {\n         Schema::create('access_rules', function (Blueprint $table) {\n             $table->id();\n             $table->string('entity'); \n+                $table->string('action'); \n         \n-        // 2. نوع العملية (مثلاً: update أو view أو delete)\n-        $table->string('action'); \n-        \n         // 3. الشروط (تُخزن كـ JSON)\n-        // مثال: {\"status\": \"pending\", \"is_owner\": true}\n         $table->json('conditions');\n             $table->timestamps();\n         });\n     }\n"
+                },
+                {
+                    "date": 1766744579901,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,11 +13,9 @@\n     {\n         Schema::create('access_rules', function (Blueprint $table) {\n             $table->id();\n             $table->string('entity'); \n-                $table->string('action'); \n-        \n-        // 3. الشروط (تُخزن كـ JSON)\n+            $table->string('action'); \n         $table->json('conditions');\n             $table->timestamps();\n         });\n     }\n"
+                }
+            ],
+            "date": 1766744520412,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n    /**\n     * Run the migrations.\n     */\n    public function up(): void\n    {\n        Schema::create('access_rules', function (Blueprint $table) {\n            $table->id();\n            \n            $table->timestamps();\n        });\n    }\n\n    /**\n     * Reverse the migrations.\n     */\n    public function down(): void\n    {\n        Schema::dropIfExists('access_rules');\n    }\n};\n"
+        }
+    ]
+}

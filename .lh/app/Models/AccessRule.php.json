@@ -1,0 +1,30 @@
+{
+    "sourceFile": "app/Models/AccessRule.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1766762067133,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766762073914,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,6 +7,10 @@\n \n class AccessRule extends Model\n {\n     use HasFactory;\n-    \n+    protected $fillable = ['entity', 'action', 'conditions'];\n+\n+    protected $casts = [\n+        'conditions' => 'array',\n+    ];\n }\n"
+                },
+                {
+                    "date": 1766850186972,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,8 +8,9 @@\n class AccessRule extends Model\n {\n     use HasFactory;\n     protected $fillable = ['entity', 'action', 'conditions'];\n+    \n \n     protected $casts = [\n         'conditions' => 'array',\n     ];\n"
+                },
+                {
+                    "date": 1766850607846,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,8 @@\n {\n     use HasFactory;\n     protected $fillable = ['entity', 'action', 'conditions'];\n     \n-\n     protected $casts = [\n         'conditions' => 'array',\n     ];\n }\n"
+                }
+            ],
+            "date": 1766762067133,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace App\\Models;\n\nuse Illuminate\\Database\\Eloquent\\Factories\\HasFactory;\nuse Illuminate\\Database\\Eloquent\\Model;\n\nclass AccessRule extends Model\n{\n    use HasFactory;\n    \n}\n"
+        }
+    ]
+}

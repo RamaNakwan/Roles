@@ -1,0 +1,50 @@
+{
+    "sourceFile": "routes/api.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 8,
+            "patches": [
+                {
+                    "date": 1766843588736,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766843601044,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,4 +16,18 @@\n \n // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {\n //     return $request->user();\n // });\n+\n+use App\\Http\\Controllers\\OrderController;\n+use Illuminate\\Support\\Facades\\Route;\n+\n+// روابط الطلبات محمية بـ Middleware المصادقة\n+Route::middleware('auth:sanctum')->group(function () {\n+    \n+    // رابط التحديث (الذي سنختبر عليه الـ Policy)\n+    Route::put('/orders/{order}', [OrderController::class, 'update']);\n+    \n+    // يمكنك إضافة رابط الحذف أيضاً لتجربة قاعدة بيانات مختلفة\n+    Route::delete('/orders/{order}', [OrderController::class, 'destroy']);\n+    \n+});\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766843609043,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,9 @@\n <?php\n \n use Illuminate\\Http\\Request;\n use Illuminate\\Support\\Facades\\Route;\n+use App\\Http\\Controllers\\OrderController;\n \n /*\n |--------------------------------------------------------------------------\n | API Routes\n@@ -17,11 +18,9 @@\n // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {\n //     return $request->user();\n // });\n \n-use App\\Http\\Controllers\\OrderController;\n-use Illuminate\\Support\\Facades\\Route;\n-\n+\\\n // روابط الطلبات محمية بـ Middleware المصادقة\n Route::middleware('auth:sanctum')->group(function () {\n     \n     // رابط التحديث (الذي سنختبر عليه الـ Policy)\n"
+                },
+                {
+                    "date": 1766843615862,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,11 +18,9 @@\n // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {\n //     return $request->user();\n // });\n \n-\\\n-// روابط الطلبات محمية بـ Middleware المصادقة\n-Route::middleware('auth:sanctum')->group(function () {\n+\\\\\\Route::middleware('auth:sanctum')->group(function () {\n     \n     // رابط التحديث (الذي سنختبر عليه الـ Policy)\n     Route::put('/orders/{order}', [OrderController::class, 'update']);\n     \n"
+                },
+                {
+                    "date": 1766843622720,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,12 +17,10 @@\n \n // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {\n //     return $request->user();\n // });\n-\n-\\\\\\Route::middleware('auth:sanctum')->group(function () {\n+Route::middleware('auth:sanctum')->group(function () {\n     \n-    // رابط التحديث (الذي سنختبر عليه الـ Policy)\n     Route::put('/orders/{order}', [OrderController::class, 'update']);\n     \n     // يمكنك إضافة رابط الحذف أيضاً لتجربة قاعدة بيانات مختلفة\n     Route::delete('/orders/{order}', [OrderController::class, 'destroy']);\n"
+                },
+                {
+                    "date": 1766844525360,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,12 +17,11 @@\n \n // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {\n //     return $request->user();\n // });\n-Route::middleware('auth:sanctum')->group(function () {\n+// Route::middleware('auth:sanctum')->group(function () {\n     \n     Route::put('/orders/{order}', [OrderController::class, 'update']);\n     \n-    // يمكنك إضافة رابط الحذف أيضاً لتجربة قاعدة بيانات مختلفة\n     Route::delete('/orders/{order}', [OrderController::class, 'destroy']);\n     \n });\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766846263193,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -23,5 +23,15 @@\n     Route::put('/orders/{order}', [OrderController::class, 'update']);\n     \n     Route::delete('/orders/{order}', [OrderController::class, 'destroy']);\n     \n+// });\n+use Illuminate\\Support\\Facades\\Hash;\n+use App\\Models\\User;\n+\n+Route::post('/login', function (Request $request) {\n+    $user = User::where('email', $request->email)->first();\n+    if (!$user || !Hash::check($request->password, $user->password)) {\n+        return response()->json(['message' => 'بيانات خاطئة'], 401);\n+    }\n+    return response()->json(['token' => $user->createToken('test-token')->plainTextToken]);\n });\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1766846636892,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -23,9 +23,9 @@\n     Route::put('/orders/{order}', [OrderController::class, 'update']);\n     \n     Route::delete('/orders/{order}', [OrderController::class, 'destroy']);\n     \n-// });\n+});\n use Illuminate\\Support\\Facades\\Hash;\n use App\\Models\\User;\n \n Route::post('/login', function (Request $request) {\n"
+                },
+                {
+                    "date": 1766849959133,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,13 +19,12 @@\n //     return $request->user();\n // });\n // Route::middleware('auth:sanctum')->group(function () {\n     \n-    Route::put('/orders/{order}', [OrderController::class, 'update']);\n     \n     Route::delete('/orders/{order}', [OrderController::class, 'destroy']);\n     \n-});\n+// });\n use Illuminate\\Support\\Facades\\Hash;\n use App\\Models\\User;\n \n Route::post('/login', function (Request $request) {\n"
+                }
+            ],
+            "date": 1766843588736,
+            "name": "Commit-0",
+            "content": "<?php\n\nuse Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\Route;\n\n/*\n|--------------------------------------------------------------------------\n| API Routes\n|--------------------------------------------------------------------------\n|\n| Here is where you can register API routes for your application. These\n| routes are loaded by the RouteServiceProvider and all of them will\n| be assigned to the \"api\" middleware group. Make something great!\n|\n*/\n\n// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {\n//     return $request->user();\n// });\n"
+        }
+    ]
+}

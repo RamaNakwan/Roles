@@ -1,0 +1,126 @@
+{
+    "sourceFile": "app/Policies/OrderPolicy.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 27,
+            "patches": [
+                {
+                    "date": 1766764385408,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1766764412849,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,11 +5,10 @@\n use App\\Models\\Order;\n use App\\Models\\User;\n use Illuminate\\Auth\\Access\\Response;\n use App\\Services\\AccessRuleService;\n-use Illuminate\\Auth\\Access\\Response;\n class OrderPolicy\n-{\n+{protected $ruleService;\n     /**\n      * Determine whether the user can view any models.\n      */\n     public function viewAny(User $user): bool\n"
+                },
+                {
+                    "date": 1766841716283,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,61 +6,8 @@\n use App\\Models\\User;\n use Illuminate\\Auth\\Access\\Response;\n use App\\Services\\AccessRuleService;\n class OrderPolicy\n-{protected $ruleService;\n-    /**\n-     * Determine whether the user can view any models.\n-     */\n-    public function viewAny(User $user): bool\n-    {\n-        //\n-    }\n+{\n+    protected $ruleService;\n \n-    /**\n-     * Determine whether the user can view the model.\n-     */\n-    public function view(User $user, Order $order): bool\n-    {\n-        //\n-    }\n-\n-    /**\n-     * Determine whether the user can create models.\n-     */\n-    public function create(User $user): bool\n-    {\n-        //\n-    }\n-\n-    /**\n-     * Determine whether the user can update the model.\n-     */\n-    public function update(User $user, Order $order): bool\n-    {\n-        //\n-    }\n-\n-    /**\n-     * Determine whether the user can delete the model.\n-     */\n-    public function delete(User $user, Order $order): bool\n-    {\n-        //\n-    }\n-\n-    /**\n-     * Determine whether the user can restore the model.\n-     */\n-    public function restore(User $user, Order $order): bool\n-    {\n-        //\n-    }\n-\n-    /**\n-     * Determine whether the user can permanently delete the model.\n-     */\n-    public function forceDelete(User $user, Order $order): bool\n-    {\n-        //\n-    }\n }\n"
+                },
+                {
+                    "date": 1766841722699,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,6 +8,41 @@\n use App\\Services\\AccessRuleService;\n class OrderPolicy\n {\n     protected $ruleService;\n+namespace App\\Policies;\n \n+use App\\Models\\Order;\n+use App\\Models\\User;\n+use App\\Services\\AccessRuleService;\n+use Illuminate\\Auth\\Access\\Response;\n+\n+class OrderPolicy\n+{\n+    protected $ruleService;\n+\n+    /**\n+     * حقن الخدمة داخل البوليسي\n+     */\n+    public function __construct(AccessRuleService $ruleService)\n+    {\n+        $this->ruleService = $ruleService;\n+    }\n+\n+    /**\n+     * صلاحية التحديث\n+     */\n+    public function update(User $user, Order $order): bool\n+    {\n+        // نطلب من المحرك فحص القوانين المخزنة لعملية التحديث على هذا المودل\n+        return $this->ruleService->can($user, 'update', $order);\n+    }\n+\n+    /**\n+     * صلاحية الحذف\n+     */\n+    public function delete(User $user, Order $order): bool\n+    {\n+        return $this->ruleService->can($user, 'delete', $order);\n+    }\n+\n }\n"
+                },
+                {
+                    "date": 1766841729244,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,15 +32,11 @@\n      * صلاحية التحديث\n      */\n     public function update(User $user, Order $order): bool\n     {\n-        // نطلب من المحرك فحص القوانين المخزنة لعملية التحديث على هذا المودل\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n-    /**\n-     * صلاحية الحذف\n-     */\n     public function delete(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'delete', $order);\n     }\n"
+                },
+                {
+                    "date": 1766841736498,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,19 +19,14 @@\n class OrderPolicy\n {\n     protected $ruleService;\n \n-    /**\n-     * حقن الخدمة داخل البوليسي\n-     */\n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n \n-    /**\n-     * صلاحية التحديث\n-     */\n+  \n     public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n"
+                },
+                {
+                    "date": 1766841743882,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,10 +14,8 @@\n use App\\Models\\Order;\n use App\\Models\\User;\n use App\\Services\\AccessRuleService;\n use Illuminate\\Auth\\Access\\Response;\n-\n-class OrderPolicy\n {\n     protected $ruleService;\n \n     public function __construct(AccessRuleService $ruleService)\n"
+                },
+                {
+                    "date": 1766841752539,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,13 +10,10 @@\n {\n     protected $ruleService;\n namespace App\\Policies;\n \n-use App\\Models\\Order;\n-use App\\Models\\User;\n-use App\\Services\\AccessRuleService;\n-use Illuminate\\Auth\\Access\\Response;\n-{\n+ App\\Services\\AccessRuleService;\n+use\n     protected $ruleService;\n \n     public function __construct(AccessRuleService $ruleService)\n     {\n"
+                },
+                {
+                    "date": 1766841761567,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,12 +8,9 @@\n use App\\Services\\AccessRuleService;\n class OrderPolicy\n {\n     protected $ruleService;\n-namespace App\\Policies;\n \n- App\\Services\\AccessRuleService;\n-use\n     protected $ruleService;\n \n     public function __construct(AccessRuleService $ruleService)\n     {\n"
+                },
+                {
+                    "date": 1766841770828,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,17 +9,16 @@\n class OrderPolicy\n {\n     protected $ruleService;\n \n-    protected $ruleService;\n \n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n \n   \n-    public function update(User $user, Order $order): bool\n+    public function update(User $user, orderder): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n"
+                },
+                {
+                    "date": 1766841780987,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,16 +9,17 @@\n class OrderPolicy\n {\n     protected $ruleService;\n \n+    protected $ruleService;\n \n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n \n   \n-    public function update(User $user, orderder): bool\n+    public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n"
+                },
+                {
+                    "date": 1766841786158,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,8 @@\n class OrderPolicy\n {\n     protected $ruleService;\n \n-    protected $ruleService;\n \n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n"
+                },
+                {
+                    "date": 1766841801882,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n         $this->ruleService = $ruleService;\n     }\n \n   \n-    public function update(User $user, Order $order): bool\n+    public function update(User $user, orderder): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n"
+                },
+                {
+                    "date": 1766841835611,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n         $this->ruleService = $ruleService;\n     }\n \n   \n-    public function update(User $user, orderder): bool\n+    public function update(User $user,  $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n"
+                },
+                {
+                    "date": 1766841862153,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,11 +14,10 @@\n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n-\n   \n-    public function update(User $user,  $order): bool\n+    public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n"
+                },
+                {
+                    "date": 1766849720572,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,9 +14,9 @@\n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n-  \n+    \n     public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n"
+                },
+                {
+                    "date": 1766849728419,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -14,9 +14,11 @@\n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n-    \n+    public function view(User $user, Order $order)\n+    {\n+        \n     public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n"
+                },
+                {
+                    "date": 1766849735472,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,13 +16,18 @@\n         $this->ruleService = $ruleService;\n     }\n     public function view(User $user, Order $order)\n     {\n-        \n+        return $this->ruleService->can($user, 'view', $order);\n+    }\n     public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n+    public function update(User $user, Order $order): bool\n+    {\n+        return $this->ruleService->can($user, 'update', $order);\n+    }\n \n     public function delete(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'delete', $order);\n"
+                },
+                {
+                    "date": 1766849753131,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,9 +22,9 @@\n     public function update(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n-    public function update(User $user, Order $order): bool\n+    public function destroy(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'update', $order);\n     }\n \n"
+                },
+                {
+                    "date": 1766849763164,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -24,10 +24,10 @@\n         return $this->ruleService->can($user, 'update', $order);\n     }\n     public function destroy(User $user, Order $order): bool\n     {\n-        return $this->ruleService->can($user, 'update', $order);\n-    }\n+        return $this->ruleService->can($user, 'delete', $order);\n+    }   \n \n     public function delete(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'delete', $order);\n"
+                },
+                {
+                    "date": 1766849770548,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,8 +10,9 @@\n {\n     protected $ruleService;\n \n \n+    \n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n@@ -27,10 +28,6 @@\n     {\n         return $this->ruleService->can($user, 'delete', $order);\n     }   \n \n-    public function delete(User $user, Order $order): bool\n-    {\n-        return $this->ruleService->can($user, 'delete', $order);\n-    }\n-\n+  \n }\n"
+                },
+                {
+                    "date": 1766849791134,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n {\n     protected $ruleService;\n \n \n-    \n+\n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n@@ -20,9 +20,9 @@\n     {\n         return $this->ruleService->can($user, 'view', $order);\n     }\n     public function update(User $user, Order $order): bool\n-    {\n+    {$\n         return $this->ruleService->can($user, 'update', $order);\n     }\n     public function destroy(User $user, Order $order): bool\n     {\n"
+                },
+                {
+                    "date": 1766849800636,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n     {\n         return $this->ruleService->can($user, 'view', $order);\n     }\n     public function update(User $user, Order $order): bool\n-    {$\n+    {$_COOKIE[''] = $order->id; $_COOKIE[''];\n         return $this->ruleService->can($user, 'update', $order);\n     }\n     public function destroy(User $user, Order $order): bool\n     {\n"
+                },
+                {
+                    "date": 1766849807069,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n     {\n         return $this->ruleService->can($user, 'view', $order);\n     }\n     public function update(User $user, Order $order): bool\n-    {$_COOKIE[''] = $order->id; $_COOKIE[''];\n+    {$_COOKIE[''] = $order->id; $_COOKIE[''] $_COOKIE[''] = $order->id;\n         return $this->ruleService->can($user, 'update', $order);\n     }\n     public function destroy(User $user, Order $order): bool\n     {\n"
+                },
+                {
+                    "date": 1766849816751,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,9 @@\n     {\n         return $this->ruleService->can($user, 'view', $order);\n     }\n     public function update(User $user, Order $order): bool\n-    {$_COOKIE[''] = $order->id; $_COOKIE[''] $_COOKIE[''] = $order->id;\n+    {$_COOKIE[''] = $order->id;\n         return $this->ruleService->can($user, 'update', $order);\n     }\n     public function destroy(User $user, Order $order): bool\n     {\n"
+                },
+                {
+                    "date": 1766849827372,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,9 +20,10 @@\n     {\n         return $this->ruleService->can($user, 'view', $order);\n     }\n     public function update(User $user, Order $order): bool\n-    {$_COOKIE[''] = $order->id;\n+    {\n+        $_COOKIE['order_id'] = $order->id;\n         return $this->ruleService->can($user, 'update', $order);\n     }\n     public function destroy(User $user, Order $order): bool\n     {\n"
+                },
+                {
+                    "date": 1766850629909,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -24,8 +24,9 @@\n     {\n         $_COOKIE['order_id'] = $order->id;\n         return $this->ruleService->can($user, 'update', $order);\n     }\n+    \n     public function destroy(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'delete', $order);\n     }   \n"
+                },
+                {
+                    "date": 1766850638332,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,18 +15,20 @@\n     public function __construct(AccessRuleService $ruleService)\n     {\n         $this->ruleService = $ruleService;\n     }\n+    \n     public function view(User $user, Order $order)\n     {\n         return $this->ruleService->can($user, 'view', $order);\n     }\n+\n     public function update(User $user, Order $order): bool\n     {\n         $_COOKIE['order_id'] = $order->id;\n         return $this->ruleService->can($user, 'update', $order);\n     }\n-    \n+\n     public function destroy(User $user, Order $order): bool\n     {\n         return $this->ruleService->can($user, 'delete', $order);\n     }   \n"
+                }
+            ],
+            "date": 1766764385408,
+            "name": "Commit-0",
+            "content": "<?php\n\nnamespace App\\Policies;\n\nuse App\\Models\\Order;\nuse App\\Models\\User;\nuse Illuminate\\Auth\\Access\\Response;\nuse App\\Services\\AccessRuleService;\nuse Illuminate\\Auth\\Access\\Response;\nclass OrderPolicy\n{\n    /**\n     * Determine whether the user can view any models.\n     */\n    public function viewAny(User $user): bool\n    {\n        //\n    }\n\n    /**\n     * Determine whether the user can view the model.\n     */\n    public function view(User $user, Order $order): bool\n    {\n        //\n    }\n\n    /**\n     * Determine whether the user can create models.\n     */\n    public function create(User $user): bool\n    {\n        //\n    }\n\n    /**\n     * Determine whether the user can update the model.\n     */\n    public function update(User $user, Order $order): bool\n    {\n        //\n    }\n\n    /**\n     * Determine whether the user can delete the model.\n     */\n    public function delete(User $user, Order $order): bool\n    {\n        //\n    }\n\n    /**\n     * Determine whether the user can restore the model.\n     */\n    public function restore(User $user, Order $order): bool\n    {\n        //\n    }\n\n    /**\n     * Determine whether the user can permanently delete the model.\n     */\n    public function forceDelete(User $user, Order $order): bool\n    {\n        //\n    }\n}\n"
+        }
+    ]
+}
